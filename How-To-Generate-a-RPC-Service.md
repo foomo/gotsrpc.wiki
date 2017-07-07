@@ -1,7 +1,4 @@
-# How to generate a RPC service
-
-
-## Initializing the repository
+# Initializing the repository
 To generate a gotsrpc service, we need to make sure that we have
 gotsrpc installed. To install gotscrp check out the gotsrpc repository
 and installation instructions on <https://github.com/foomo/gotsrpc>.
@@ -44,7 +41,7 @@ targets:
       out: /tmp/test-files-demo-nested.ts
 ```
 
-## Adding a new endpoint (target)
+# Adding a new endpoint (target)
 
 Find the place where we need to add the new endpoint and extend the 
 service that generates the outputs. 
