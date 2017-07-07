@@ -49,12 +49,14 @@ the first two method parameters **must** always be ``w http.ResponseWriter, r *h
 the last return parameter must be ``*services.ServiceError``
 
 ```go
-func (s *Service) <SERVICE_NAME>(w http.ResponseWriter, r *http.Request,<REQUEST_PARAM>*) (<RESPONSE_PARAMETERS>*, e *services.ServiceError) {
+
+func (s *Service) SERVICE_NAME(w http.ResponseWriter, r *http.Request, params Type...*) (params Type...*, e *services.ServiceError) {
   //1. Invoke validations such as permission/account checks
   //2. Retrieve required data for service invocation, such as users, context etc..
   //3. Invoke the facade service and return the result
   return ...
 }
+
 ```
 
 
