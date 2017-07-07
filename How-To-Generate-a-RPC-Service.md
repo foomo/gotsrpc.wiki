@@ -97,4 +97,5 @@ To add the mapping we need to edit the ``gotsrpc.yml``
 ```
 
 And after all the steps were completed, don't forget to generate the gotsrpc
-with the updated gotsrpc configuration file.
+with the updated gotsrpc configuration file, e.g. ``gotsrpc gotsrpc.yml`` in the folder
+where the ``gotsrpc.yml`` file is located.
