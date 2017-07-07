@@ -44,17 +44,15 @@ targets:
 # Adding a new endpoint (target)
 
 Find the place where we need to add the new endpoint and extend the 
-service that generates the outputs. 
+service that generates the outputs. We can add as many request and response parameters, however
+the first two method parameters **must** always be ``w http.ResponseWriter, r *http.Request`` and 
+the last return parameter must be ``*services.ServiceError``
 
 ```go
-func (s *Service) <SERVICE_NAME>(w http.ResponseWriter, r *http.Request) (<RESPONSE_PARAMETERS>, e *services.ServiceError) {
-  //Check if the user is authenticated
-  userCtx := session.GetUser(r)
-	if !userCtx.IsLoggedIn() {
-		 return "", nil, services.LogError(services.ServiceWatchListAddList, nil, services.ServiceErrorNotAuthenticated)
-	}
-  // Invoke facade service with parameters
-
+func (s *Service) <SERVICE_NAME>(w http.ResponseWriter, r *http.Request,<REQUEST_PARAM>*) (<RESPONSE_PARAMETERS>*, e *services.ServiceError) {
+  //1. Invoke validations such as permission/account checks
+  //2. Retrieve required data for service invocation, such as users, context etc..
+  //3. Invoke the facade service and return the result
   return ...
 }
 ```
